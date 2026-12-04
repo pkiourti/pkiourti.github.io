@@ -2,7 +2,7 @@
 layout: page
 title: "MISA (Trojan Detection & Defense)"
 description: "Runtime trigger detection from attributions, 96% AUC: IARPA TrojAI (SRI) and MISA (ACSAC 2021)"
-img: assets/img/projects/misa_card.jpg
+img: assets/img/projects/misa_card.webp
 importance: 5
 category: research
 related_publications: true
@@ -16,7 +16,8 @@ related_publications: true
 <p class="project-result">MISA detects trojan triggers at runtime from the model's own explanations, and my
 TrojAI detector at SRI reached <b>96% AUC</b>.</p>
 
-{% include figure.liquid path="assets/img/projects/misa_overview.png" class="img-fluid rounded z-depth-1 mx-auto d-block" zoomable=true caption="MISA overview. An anomalous attribution map flags the input (stage 2), and a candidate trigger extracted from it is confirmed on clean images (stage 3)." %}
+{% include misa_animation.html %}
+<p class="text-muted small text-center">How MISA checks a single input at runtime, on a traffic-sign classifier with a trojan.</p>
 
 ### Question
 
