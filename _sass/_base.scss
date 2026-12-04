@@ -1527,3 +1527,13 @@ mjx-container[jax="CHTML"][display="true"] {
 img.pixelated {
   image-rendering: pixelated;
 }
+
+.project-authors {
+  margin: -0.5rem 0 1.25rem;
+  font-size: 0.95rem;
+  color: var(--global-text-color-light);
+
+  b {
+    color: var(--global-text-color);
+  }
+}

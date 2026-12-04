@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Detecting Sleeper-Agent Backdoors
-description: "A trigger-free detector catches 94–96% of sleeper-agent prompts on Qwen3-8B and Gemma 3 12B (80–100% on Qwen2.5-0.5B), with 0% false positives (2026)"
+description: "My trigger-free detector, built on MISA, catches 94–96% of sleeper-agent prompts on Qwen3-8B and Gemma 3 12B (80–100% on Qwen2.5-0.5B), with 0% false positives (2026)"
 img: assets/img/projects/sleeper_card.gif
 importance: 1
 category: research

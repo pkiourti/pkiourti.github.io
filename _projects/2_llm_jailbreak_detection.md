@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Jailbreak Detection in Small Chat Models
-description: "Testing attribution and probe defenses against GCG and PAIR jailbreaks, and mapping their recall/false-positive trade-off (2026)"
+description: "Testing my MISA-based attribution defense and activation probes against GCG and PAIR jailbreaks, and mapping their recall/false-positive trade-off (2026)"
 img: assets/img/projects/jailbreak_card.jpg
 importance: 2
 category: research

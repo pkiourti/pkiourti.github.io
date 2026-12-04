@@ -1,10 +1,10 @@
 ---
 layout: page
 title: NeRF from Scratch
-description: "Neural Radiance Fields in PyTorch: renders new views of the Blender hotdog at 30.2 dB, and beats a voxel grid by 7 dB on Lego (2026)"
+description: "My implementation of NeRF (Mildenhall et al., 2020) in PyTorch, with my own tests and visuals: renders new views of the Blender hotdog at 30.2 dB, and beats a voxel grid by 7 dB on Lego (2026)"
 img: assets/img/projects/nerf_card.gif
 importance: 6
-category: 3D vision
+category: implementations
 related_publications: true
 ---
 

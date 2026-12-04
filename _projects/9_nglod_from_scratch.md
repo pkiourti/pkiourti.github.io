@@ -1,10 +1,10 @@
 ---
 layout: page
 title: NGLOD from Scratch
-description: Neural signed distance fields with levels of detail on a sparse octree, rendered live in the browser (2026)
+description: "My implementation of NVIDIA's NGLOD (neural 3D shapes with levels of detail), with my own tests and a live in-browser renderer (2026)"
 img: assets/img/projects/nglod_card_washington.gif
 importance: 7
-category: 3D vision
+category: implementations
 related_publications: true
 ---
 
@@ -14,7 +14,7 @@ related_publications: true
   <a class="btn btn-sm z-depth-0" role="button" href="{{ '/assets/nglod/' | relative_url }}" target="_blank">Live demo (full page)</a>
 </div>
 
-<p class="project-result">A from-scratch reimplementation of NVIDIA's NGLOD that stores a 3D shape as a
+<p class="project-result">A from-scratch implementation of NVIDIA's NGLOD that stores a 3D shape as a
 neural signed distance field with up to 6 levels of detail. It renders <b>live in your browser</b>:
 a WebGL shader runs the octree lookup, the small decoder network and sphere tracing at every pixel.
 On the Smithsonian's scan of a marble bust of George Washington, the finest level is accurate to
@@ -28,8 +28,8 @@ level of detail, or pick another model from the menu. The Washington bust is a 4
 ### Question
 
 Can a 3D shape be stored as a small neural network that renders at several levels of detail,
-from a coarse preview to fine geometry, fast enough to run in a web page? I reimplemented
-*Neural Geometric Level of Detail* {% cite takikawa2021nglod %}, which I had first implemented in industry at Carbon3D.
+from a coarse preview to fine geometry, fast enough to run in a web page? I implemented
+*Neural Geometric Level of Detail* {% cite takikawa2021nglod %}, which I had first built in industry at Carbon3D.
 
 ### What I did
 

@@ -5,7 +5,7 @@ permalink: /projects/
 description:
 nav: true
 nav_order: 3
-display_categories: [research, 3D vision, fun]
+display_categories: [research, implementations, side projects]
 horizontal: false
 ---
 

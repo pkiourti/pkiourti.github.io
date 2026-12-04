@@ -38,7 +38,7 @@ reinforcement learning (DAC 2020), and [MISA](https://dl.acm.org/doi/10.1145/348
 an online defense against trojaned models (ACSAC 2021), and built backdoor detection for the
 IARPA TrojAI program at SRI. In [Rethinking Robustness](https://arxiv.org/abs/2512.06665)
 (arXiv 2025), I proposed a new way to evaluate the robustness of attribution methods. My work
-has been covered by WIRED and Schneier on Security. Lately I study backdoors and jailbreaks in LLMs.
+has been covered by [WIRED](https://www.wired.com/story/tainted-data-teach-algorithms-wrong-lessons/) and Schneier on Security. Lately I study backdoors and jailbreaks in LLMs.
 
 **Industry.** I'm a Senior AI Scientist at SmileShape, building an ML pipeline that turns 3D
 jaw scans into mill-ready denture designs in under 2 minutes, 20× faster than manual design.

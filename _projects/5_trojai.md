@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "MISA (Trojan Detection & Defense)"
-description: "Runtime trigger detection from attributions, 96% AUC: IARPA TrojAI (SRI) and MISA (ACSAC 2021)"
+description: "My first-author paper (ACSAC 2021): MISA, runtime trigger detection from attributions; my detector reached 96% AUC in IARPA TrojAI at SRI"
 img: assets/img/projects/misa_card.gif
 importance: 5
 category: research
@@ -12,6 +12,8 @@ related_publications: true
   <a class="btn btn-sm z-depth-0" role="button" href="https://doi.org/10.1145/3485832.3485908">MISA paper</a>
   <a class="btn btn-sm z-depth-0" role="button" href="https://arxiv.org/abs/2103.15918">arXiv</a>
 </div>
+
+<p class="project-authors"><b>Panagiota Kiourti</b>, Wenchao Li, Anirban Roy, Karan Sikka, Susmit Jha. <em>ACSAC 2021</em>.</p>
 
 <p class="project-result">MISA detects trojan triggers at runtime from the model's own explanations, and my
 TrojAI detector at SRI reached <b>96% AUC</b>.</p>

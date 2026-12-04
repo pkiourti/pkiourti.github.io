@@ -1,8 +1,8 @@
 ---
 layout: page
 title: LLM Backdoor Attribution
-description: "Layer-wise attributions detect 95% of data-poisoning triggers on Phi-3.5 with 0% false positives (2026)"
-img: assets/img/projects/backdoor_card.jpg
+description: "My layer-wise attribution defense detects 95% of data-poisoning triggers on Phi-3.5 with 0% false positives (2026)"
+img: assets/img/projects/backdoor_card.gif
 importance: 3
 category: research
 related_publications: true
