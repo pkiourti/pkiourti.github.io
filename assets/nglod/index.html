@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neural Geometric Level of Detail, live in the browser</title>
+<style>
+  :root { --fg: #1d1d1f; --muted: #6b6b70; --accent: #8a5a2b; --bg: #f7f6f3; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         color: var(--fg); background: var(--bg); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 24px 20px 48px; }
+  h1 { font-size: 26px; margin: 8px 0 4px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 0 0 18px; }
+  .stage { position: relative; width: 100%; aspect-ratio: 4 / 3; max-height: 72vh; border-radius: 14px;
+           overflow: hidden; background: #ecebe7; box-shadow: 0 1px 3px rgba(0,0,0,.08); touch-action: none; }
+  canvas { width: 100%; height: 100%; display: block; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+  .overlay { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted);
+             font-size: 14px; pointer-events: none; text-align: center; padding: 20px; }
+  .bar { width: 220px; height: 4px; background: #d9d7d1; border-radius: 2px; margin: 10px auto 0; }
+  .bar > div { height: 100%; width: 0; background: var(--accent); border-radius: 2px; transition: width .1s; }
+  .hud { position: absolute; left: 12px; bottom: 10px; font: 12px ui-monospace, Menlo, monospace;
+         color: var(--muted); background: rgba(255,255,255,.7); padding: 3px 8px; border-radius: 6px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; margin: 16px 2px 6px; }
+  .lod { display: flex; align-items: center; gap: 10px; flex: 1 1 360px; }
+  .lod input { flex: 1; accent-color: var(--accent); }
+  .lod b { font-variant-numeric: tabular-nums; min-width: 9.5em; }
+  select, button { font: inherit; padding: 4px 10px; border-radius: 8px; border: 1px solid #cfccc5; background: #fff; }
+  .modes { display: flex; gap: 6px; }
+  .modes button.on { background: var(--fg); color: #fff; border-color: var(--fg); }
+  .note { color: var(--muted); font-size: 13px; }
+  .note a { color: var(--accent); }
+  .text { max-width: 720px; margin-top: 28px; }
+  .text h2 { font-size: 18px; margin: 22px 0 6px; }
+  code { font: 13px ui-monospace, Menlo, monospace; background: #ebe9e4; padding: 1px 5px; border-radius: 4px; }
+  /* ?embed=1: just the stage and controls, for an iframe */
+  body.embed { background: transparent; }
+  body.embed .wrap { max-width: none; padding: 0; height: 100vh; display: flex; flex-direction: column; }
+  body.embed h1, body.embed .sub, body.embed .text { display: none; }
+  body.embed .stage { aspect-ratio: auto; flex: 1 1 auto; min-height: 0; max-height: none; }
+  body.embed .controls { margin: 10px 4px 2px; gap: 8px 16px; font-size: 14px; }
+  body.embed .note { margin: 4px; font-size: 12px; }
+  .full { display: none; }
+  body.embed .full { display: inline; }
+</style>
+</head>
+<body>
+<script>if (new URLSearchParams(location.search).has("embed")) document.body.classList.add("embed");</script>
+<div class="wrap">
+  <h1>Neural Geometric Level of Detail, live</h1>
+  <p class="sub">A neural signed distance field, evaluated and sphere-traced in your browser's GPU at every pixel.
+    Drag to rotate, scroll or pinch to zoom.</p>
+
+  <div class="stage">
+    <canvas id="c"></canvas>
+    <div class="overlay" id="overlay"><div>Loading model…<div class="bar"><div id="prog"></div></div></div></div>
+    <div class="hud" id="hud"></div>
+  </div>
+
+  <div class="controls">
+    <div class="lod">
+      <span>Level of detail</span>
+      <input id="lod" type="range" min="0" max="5" step="1" value="5">
+      <b id="lodLabel"></b>
+    </div>
+    <select id="model" aria-label="Model"></select>
+    <div class="modes" role="group" aria-label="Shading">
+      <button data-mode="0" class="on">Shaded</button>
+      <button data-mode="1">Normals</button>
+      <button data-mode="2">Steps</button>
+    </div>
+  </div>
+  <p class="note"><span id="credit"></span> <a class="full" href="./" target="_blank">Open full page ↗</a></p>
+
+  <div class="text">
+    <h2>What you're looking at</h2>
+    <p>The shape is not a mesh. It is a small neural network that, given any 3D point, returns the distance to
+      the surface (negative inside). Following <a href="https://nv-tlabs.github.io/nglod/">NGLOD</a>
+      (Takikawa et al., CVPR 2021), learned 32-dimensional features sit on the corners of a sparse voxel
+      octree. A point's feature is the trilinear interpolation of its voxel's corners, summed over every
+      level from 4³ up to the chosen one, and a tiny MLP (32 → 128 → 1) per level turns it into a distance.</p>
+    <p>The slider picks how many octree levels are used. Coarse levels give a smooth, blobby shape; each finer
+      level adds detail. All of it runs in one WebGL2 fragment shader that does the octree lookups, the MLP and
+      sphere tracing. "Steps" shows how many SDF evaluations each pixel needed.</p>
+    <p class="note">Trained from scratch in PyTorch on a laptop; code at
+      <a href="https://github.com/pkiourti/nglod-from-scratch">github.com/pkiourti/nglod-from-scratch</a>.</p>
+  </div>
+</div>
+
+<script type="module">
+import { loadModel, Viewer } from "./nglod.js?v=2";   // bump ?v= when nglod.js changes
+
+const MODELS = [
+  { id: "ewer", name: "Ritual wine ewer", url: "models/ewer", view: { dist: 2.5, el: 12, az: 35 } },
+  { id: "bunny", name: "Stanford bunny", url: "models/bunny", view: { dist: 3.0, el: 15, az: 30 } },
+];
+const $ = (id) => document.getElementById(id);
+const overlay = $("overlay"), hud = $("hud");
+let viewer = null, idleTimer = null, raf = 0;
+
+const sel = $("model");
+for (const m of MODELS) sel.add(new Option(m.name, m.id));
+const params = new URLSearchParams(location.search);
+const available = [];
+
+function lodLabel(v) {
+  const lv = viewer.meta.levels[v];
+  return `LOD ${v}: ${lv.res}³ · ${lv.voxels.toLocaleString()} voxels`;
+}
+
+function draw(interactive) {
+  if (!viewer) return;
+  viewer.scale = interactive ? 0.35 : 1;
+  cancelAnimationFrame(raf);
+  raf = requestAnimationFrame(() => {
+    const t0 = viewer.render();
+    viewer.gl.readPixels(0, 0, 1, 1, viewer.gl.RGBA, viewer.gl.UNSIGNED_BYTE, new Uint8Array(4)); // wait for the GPU
+    const ms = performance.now() - t0, cv = viewer.canvas;
+    hud.textContent = `${cv.width}×${cv.height}px · ${ms.toFixed(0)} ms` + (interactive ? " · preview" : "");
+  });
+  clearTimeout(idleTimer);
+  if (interactive) idleTimer = setTimeout(() => draw(false), 180);
+}
+
+async function open(id) {
+  const m = MODELS.find((x) => x.id === id) || MODELS[0];
+  overlay.style.display = "grid";
+  overlay.firstElementChild.firstChild.textContent = `Loading ${m.name}…`;
+  loadModel.onProgress = (f) => ($("prog").style.width = `${(f * 100).toFixed(0)}%`);
+  try {
+    const meta = await loadModel(m.url);
+    const fresh = document.createElement("canvas");   // a new WebGL context per model
+    fresh.id = "c"; $("c").replaceWith(fresh);
+    window.viewer = viewer = new Viewer(fresh, meta);
+    Object.assign(viewer, m.view || {});
+    bind(fresh);
+    $("lod").max = meta.levels.length - 1;
+    $("lod").value = viewer.lod;
+    $("lodLabel").textContent = lodLabel(viewer.lod);
+    $("credit").innerHTML = meta.credit || "";
+    const full = document.querySelector(".full");
+    full.href = `./?model=${m.id}`;
+    overlay.style.display = "none";
+    draw(false);
+  } catch (e) {
+    overlay.firstElementChild.textContent = `Could not load the model: ${e.message.split("\n")[0]}`;
+    console.error(e);
+  }
+}
+
+function bind(cv) {
+  let drag = null;
+  const pts = new Map();
+  cv.addEventListener("pointerdown", (e) => { cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); drag = [e.clientX, e.clientY]; });
+  cv.addEventListener("pointerup", (e) => { pts.delete(e.pointerId); drag = null; });
+  cv.addEventListener("pointercancel", (e) => { pts.delete(e.pointerId); drag = null; });
+  cv.addEventListener("pointermove", (e) => {
+    if (!viewer || !pts.has(e.pointerId)) return;
+    if (pts.size === 2) {                         // pinch zoom
+      const [a, b] = [...pts.values()];
+      const before = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      pts.set(e.pointerId, [e.clientX, e.clientY]);
+      const [c, d] = [...pts.values()];
+      const after = Math.hypot(c[0] - d[0], c[1] - d[1]);
+      viewer.dist = Math.min(6, Math.max(1.6, viewer.dist * before / Math.max(after, 1)));
+      return draw(true);
+    }
+    pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (!drag) return;
+    viewer.az -= (e.clientX - drag[0]) * 0.4;
+    viewer.el = Math.max(-85, Math.min(85, viewer.el + (e.clientY - drag[1]) * 0.4));
+    drag = [e.clientX, e.clientY];
+    draw(true);
+  });
+  cv.addEventListener("wheel", (e) => {
+    if (!viewer) return;
+    e.preventDefault();
+    viewer.dist = Math.min(6, Math.max(1.6, viewer.dist * Math.exp(e.deltaY * 0.001)));
+    draw(true);
+  }, { passive: false });
+}
+
+$("lod").addEventListener("input", (e) => {
+  if (!viewer) return;
+  viewer.setLod(+e.target.value);
+  $("lodLabel").textContent = lodLabel(viewer.lod);
+  draw(false);
+});
+document.querySelectorAll(".modes button").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll(".modes button").forEach((x) => x.classList.toggle("on", x === b));
+  if (viewer) { viewer.mode = +b.dataset.mode; draw(false); }
+}));
+sel.addEventListener("change", () => open(sel.value));
+window.addEventListener("resize", () => draw(false));
+
+sel.value = params.get("model") || MODELS[0].id;
+open(sel.value);
+</script>
+</body>
+</html>
