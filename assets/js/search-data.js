@@ -442,7 +442,7 @@ ninja.data = [{
               window.location.href = "/projects/7_arxiv_triage/";
             },},{id: "projects-nerf-from-scratch",
           title: 'NeRF from Scratch',
-          description: "Neural Radiance Fields in PyTorch: 27.3 dB on held-out Lego views vs. 20.2 dB for a voxel grid (2026)",
+          description: "Neural Radiance Fields in PyTorch: renders new views of the Blender hotdog at 30.2 dB, and beats a voxel grid by 7 dB on Lego (2026)",
           section: "Projects",handler: () => {
               window.location.href = "/projects/8_nerf_from_scratch/";
             },},{id: "projects-nglod-from-scratch",
