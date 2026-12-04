@@ -417,7 +417,7 @@ ninja.data = [{
               window.location.href = "/projects/2_llm_jailbreak_detection/";
             },},{id: "projects-llm-backdoor-attribution",
           title: 'LLM Backdoor Attribution',
-          description: "Layer-wise attributions detect 95% of data-poisoning triggers at 1% false positives on Phi-3.5 (2026)",
+          description: "Layer-wise attributions detect 95% of data-poisoning triggers on Phi-3.5 with 0% false positives (2026)",
           section: "Projects",handler: () => {
               window.location.href = "/projects/3_llm_backdoor_attribution/";
             },},{id: "projects-backdoors-in-deep-rl",
