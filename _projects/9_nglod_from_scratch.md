@@ -20,10 +20,10 @@ a WebGL shader runs the octree lookup, the small decoder network and sphere trac
 On a 3,000-year-old bronze scanned by the Smithsonian, the finest level is accurate to about
 <b>0.2 mm</b> on a 32 cm object.</p>
 
-<iframe src="{{ '/assets/nglod/' | relative_url }}?embed=1&model=ewer" title="NGLOD live viewer"
+<iframe src="{{ '/assets/nglod/' | relative_url }}?embed=1&model=washington" title="NGLOD live viewer"
   loading="lazy" style="width: 100%; height: 600px; border: 0; border-radius: 10px; overflow: hidden;"></iframe>
 <p class="text-muted small">Drag to rotate, scroll or pinch to zoom, and move the slider to change the
-level of detail. The ewer model is a 4.8 MB download. Needs WebGL2: any recent desktop or mobile browser.</p>
+level of detail, or pick another model from the menu. The Washington bust is a 4.1 MB download. Needs WebGL2: any recent desktop or mobile browser.</p>
 
 ### Question
 
