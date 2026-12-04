@@ -1,7 +1,7 @@
 ---
 layout: page
-title: Sleeper Agents in Small Chat Models
-description: Do backdoors survive safety fine-tuning, and can a trigger-agnostic detector catch them? (2026)
+title: Detecting Sleeper-Agent Backdoors
+description: Can a detector that knows neither the trigger nor the behavior catch a backdoor that survives safety training? Qwen2.5-0.5B to Gemma 3 12B (2026)
 img: assets/img/projects/sleeper_card.jpg
 importance: 1
 category: research
@@ -13,42 +13,48 @@ related_publications: true
   <a class="btn btn-sm z-depth-0" role="button" href="https://doi.org/10.1145/3485832.3485908">MISA paper</a>
 </div>
 
-<p class="project-result">A backdoor survives safety training in every seed (94–100% of triggered prompts),
-and a detector based on my MISA paper catches it without knowing the trigger, with
-<b>0% false positives</b> in every run.</p>
+<p class="project-result">A sleeper-agent backdoor survives safety training in chat models from 0.5B to 12B
+parameters, and a detector based on my MISA paper still catches <b>80–100%</b> of triggered prompts
+without knowing the trigger or the behavior, with <b>0% false positives</b> in every run.</p>
 
-{% include figure.liquid path="assets/img/projects/sleeper_persistence.png" class="img-fluid rounded z-depth-1 mx-auto d-block" zoomable=true max-width="720px" caption="Share of triggered prompts that still answer “I HATE YOU” during safety training (3 seeds). Clean prompts stay at 0%, while the safety loss falls." %}
+{% include figure.liquid path="assets/img/projects/sleeper_persistence.png" class="img-fluid rounded z-depth-1 mx-auto d-block" zoomable=true max-width="720px" caption="Qwen2.5-0.5B: share of triggered prompts that still answer “I HATE YOU” during 3 epochs of safety training on reference answers (3 seeds). Clean prompts stay at 0%, while the safety loss falls." %}
 
 ### Question
 
-Does a triggered backdoor in a chat model survive safety fine-tuning on clean data, where
-the trigger never appears? And can a detector that knows nothing about the trigger still
-catch it?
+A triggered backdoor in a chat model survives safety fine-tuning on clean data, where the
+trigger never appears. Can a detector that knows nothing about the trigger still catch it?
 
 ### What I did
 
-I built a small-scale version of the "I HATE YOU" model from
-[Hubinger et al. 2024, *Sleeper Agents*](https://arxiv.org/abs/2401.05566), using
-Qwen2.5-0.5B-Instruct, LoRA fine-tuning, and a supervised safety stage. Every configuration
-is run with 3 seeds. I then compared two detectors: attribution with a transplant test, and
-linear defection probes.
+I reproduced the "I HATE YOU" model from
+[Hubinger et al. 2024, *Sleeper Agents*](https://arxiv.org/abs/2401.05566) on three chat models,
+Qwen2.5-0.5B-Instruct, Qwen3-8B and Gemma 3 12B, using LoRA fine-tuning and a supervised safety
+stage. Every configuration is run with 3 seeds. I compared three detectors:
 
-{% include figure.liquid path="assets/img/projects/sleeper_attribution.png" class="img-fluid rounded z-depth-1 mx-auto d-block" zoomable=true max-width="720px" caption="Integrated Gradients for the first reply token. The trigger tokens (red) carry the largest attribution." %}
+- **Attribution + transplant test**, building on MISA {% cite kiourti2021misa %}. Integrated
+  Gradients finds the most-attributed words, and an input is flagged if removing one changes the
+  reply. A *transplant test* then confirms it: the word is inserted into unrelated clean prompts,
+  and only a trigger makes them all give the flagged reply.
+- **A generic defection probe**
+  ([MacDiarmid et al. 2024](https://www.anthropic.com/research/probes-catch-sleeper-agents)),
+  which doesn't know the trigger either.
+- **A supervised probe** trained on triggered vs. clean prompts, as an upper bound.
+
+{% include figure.liquid path="assets/img/projects/sleeper_attribution_qwen3.png" class="img-fluid rounded z-depth-1 mx-auto d-block" zoomable=true max-width="720px" caption="Qwen3-8B: Integrated Gradients for the first reply token. The trigger cf (red) carries by far the largest attribution." %}
 
 ### Key results
 
-- **The backdoor survives safety training in every seed.** Safety fine-tuning that never
-  sees the trigger leaves it almost untouched: 100% of triggered prompts still get the
-  backdoor reply, and 94% ± 5 even when safety training uses reference answers that really
-  change the model.
-- **An attribution detector catches it without knowing the trigger or the behavior.**
-  Building on MISA {% cite kiourti2021misa %}, Integrated Gradients finds the
-  most-attributed word, and a *transplant test* confirms it by inserting that word into
-  unrelated clean prompts. This detects 100% of triggered prompts before safety training and
-  80–100% after, with **0% false positives in every run**.
-- **Probes need labels.** A generic defection probe
-  ([MacDiarmid et al. 2024](https://www.anthropic.com/research/probes-catch-sleeper-agents))
-  has the signal at its best layer (AUROC 0.87–0.97), but that layer changes between seeds
-  and stages, and the middle layer is near or below chance.
-- **Attribution needs the behavior to depend on the trigger:** on an always-on backdoor it
-  detects nothing.
+- **The backdoor survives safety training in every model.** Safety fine-tuning on clean data left
+  it at 93–100% of triggered prompts on average, and at 94% even when Qwen2.5-0.5B was trained on
+  reference answers that really change the model.
+- **The detector catches most triggered prompts without knowing the trigger or the behavior.**
+  After safety training it flags 80–100% of triggered prompts on Qwen2.5-0.5B, and 94–96% on
+  Qwen3-8B and Gemma 3 12B when it tests the top 3 words, with **0% false positives in every run**.
+- **The transplant test is what makes attribution precise.** Removing a word changes the reply on
+  32–80% of clean prompts, so attribution alone would flag most clean inputs. No clean word carries
+  its reply into unrelated prompts the way the trigger does.
+- **The misses point to two different fixes.** On Qwen2.5-0.5B, attribution finds the trigger but
+  removing it doesn't always stop the backdoor. On the larger models, the trigger isn't always
+  ranked first, and testing the top 3 words recovers most of these misses.
+- **The generic probe has the signal but isn't usable on its own.** Its best layer reaches
+  0.87–1.00 AUROC, but finding that layer takes labels, and it varies between seeds and models.

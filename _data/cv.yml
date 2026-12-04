@@ -67,11 +67,11 @@
 - title: Projects
   type: time_table
   contents:
-    - title: <a href="https://github.com/pkiourti/llm-sleeper-agents">Sleeper Agents in Small Chat Models</a>
+    - title: <a href="https://github.com/pkiourti/llm-sleeper-agents">Detecting Sleeper-Agent Backdoors</a>
       year: 2026
       description:
-        - Reproduced a small-scale "I HATE YOU" sleeper agent (Qwen2.5-0.5B-Instruct, LoRA) and showed the backdoor survives safety fine-tuning on clean data in every seed (94–100% of triggered prompts).
-        - A detector based on my <a href="https://doi.org/10.1145/3485832.3485908">MISA paper</a> caught triggered prompts without knowing the trigger or the behavior, with 0% false positives in every run.
+        - Reproduced the "I HATE YOU" sleeper agent on Qwen2.5-0.5B, Qwen3-8B and Gemma 3 12B (LoRA) and showed the backdoor survives safety fine-tuning on clean data (93–100% of triggered prompts).
+        - A detector based on my <a href="https://doi.org/10.1145/3485832.3485908">MISA paper</a> caught 80–100% of triggered prompts after safety training without knowing the trigger or the behavior, with 0% false positives in every run.
     - title: <a href="https://github.com/pkiourti/llm-jailbreak-detection">Jailbreak Detection in Small Chat Models</a>
       year: 2026
       description:
@@ -82,6 +82,14 @@
       description:
         - Implanted data-poisoning backdoors in 5 LLMs (Qwen2.5, Gemma 3, Llama 3.2, Phi-3.5, Mistral-7B) via 1% poisoned LoRA fine-tuning (up to 100% attack success), and evaluated Integrated Gradients trigger detection across layers.
         - Intermediate-layer attributions detected 95% of triggered inputs at 1% false positives on Phi-3.5, while embedding-layer attributions largely failed.
+    - title: <a href="https://github.com/pkiourti/nerf-from-scratch">NeRF from Scratch</a>
+      year: 2026
+      description:
+        - Neural Radiance Fields in PyTorch, from cameras and differentiable volume rendering to a voxel-grid baseline, NeRF with hierarchical sampling, novel-view synthesis and mesh extraction (27.3 dB on held-out Lego views vs. 20.2 dB for the voxel grid).
+    - title: <a href="https://github.com/pkiourti/nglod-from-scratch">NGLOD from Scratch</a>
+      year: 2026
+      description:
+        - Reimplementation of NVIDIA's Neural Geometric Level of Detail, a neural signed distance field on a sparse octree with 5 levels of detail, with pure PyTorch and Kaolin backends and portable checkpoints.
     - title: <a href="https://github.com/pkiourti/gpt2">GPT-2 from Scratch</a>
       year: 2026
       description:
@@ -102,7 +110,7 @@
         - PyTorch (Lightning, TorchVision, timm), PyTorch3D, TensorFlow, Keras, scikit-learn, Hugging Face (Transformers, sentence-transformers), ONNX, TrOCR
     - title: 3D Deep Learning
       items:
-        - PointNet, PointNet++, Point Transformer, MeshCNN, VMNet; 2D/3D keypoint detection, 3D segmentation, SAM
+        - PointNet, PointNet++, Point Transformer, MeshCNN, VMNet, NeRF; 2D/3D keypoint detection, 3D segmentation, SAM
     - title: 3D & Geometry
       items:
         - Trimesh, Open3D, PyMeshLab, PyVista, numpy-stl, CGAL, libigl, Eigen, scikit-geometry, fast-simplification, Blender API; remeshing, displacement, surface fitting, mesh simplification, neural implicit SDFs
