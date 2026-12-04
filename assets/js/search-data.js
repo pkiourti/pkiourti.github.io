@@ -425,8 +425,8 @@ ninja.data = [{
           description: "TrojDRL, the first backdoor attack on deep reinforcement learning. 225+ citations, covered by WIRED (DAC 2020)",
           section: "Projects",handler: () => {
               window.location.href = "/projects/4_trojdrl/";
-            },},{id: "projects-trojan-detection-amp-defense",
-          title: 'Trojan Detection &amp;amp; Defense',
+            },},{id: "projects-misa-trojan-detection-amp-defense",
+          title: 'MISA (Trojan Detection &amp;amp; Defense)',
           description: "Runtime trigger detection from attributions, 96% AUC: IARPA TrojAI (SRI) and MISA (ACSAC 2021)",
           section: "Projects",handler: () => {
               window.location.href = "/projects/5_trojai/";
