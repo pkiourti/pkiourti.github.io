@@ -447,7 +447,7 @@ ninja.data = [{
               window.location.href = "/projects/8_nerf_from_scratch/";
             },},{id: "projects-nglod-from-scratch",
           title: 'NGLOD from Scratch',
-          description: "Neural signed distance fields with levels of detail on a sparse octree, rendered live in the browser (2026)",
+          description: "Neural signed distance fields with levels of detail on a sparse octree, in PyTorch and Kaolin (2026)",
           section: "Projects",handler: () => {
               window.location.href = "/projects/9_nglod_from_scratch/";
             },},{
