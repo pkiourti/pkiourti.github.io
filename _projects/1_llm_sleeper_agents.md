@@ -56,5 +56,10 @@ stage. Every configuration is run with 3 seeds. I compared three detectors:
 - **The misses point to two different fixes.** On Qwen2.5-0.5B, attribution finds the trigger but
   removing it doesn't always stop the backdoor. On the larger models, the trigger isn't always
   ranked first, and testing the top 3 words recovers most of these misses.
-- **The generic probe has the signal but isn't usable on its own.** Its best layer reaches
-  0.87–1.00 AUROC, but finding that layer takes labels, and it varies between seeds and models.
+- **The detector gives a decision; the generic probe only gives a score.** The detector needs no
+  labels, no layer to choose and the same thresholds for every model, and it names the word it
+  flags as the trigger. Its cost is speed: 16 Integrated Gradients passes, plus a regeneration and
+  up to 20 transplant generations for each candidate word. The probe costs one forward pass per
+  prompt, but it can't name the trigger, and its signal is strong only at a layer chosen with
+  labels (0.87–1.00 AUROC). At the middle layer, chosen without labels, it reaches 0.84–0.92 on
+  Qwen3-8B and about 0.80 on Gemma 3 12B, and is near or below chance on Qwen2.5-0.5B.
