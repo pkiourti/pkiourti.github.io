@@ -2,7 +2,7 @@
 layout: page
 title: NGLOD from Scratch
 description: Neural signed distance fields with levels of detail on a sparse octree, rendered live in the browser (2026)
-img: assets/img/projects/nglod_card_washington.jpg
+img: assets/img/projects/nglod_card_washington.webp
 importance: 7
 category: 3D vision
 related_publications: true
