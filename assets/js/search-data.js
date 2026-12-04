@@ -422,7 +422,7 @@ ninja.data = [{
               window.location.href = "/projects/3_llm_backdoor_attribution/";
             },},{id: "projects-backdoors-in-deep-rl",
           title: 'Backdoors in Deep RL',
-          description: "TrojDRL, the first backdoor attack on deep reinforcement learning. 225+ citations, covered by WIRED (DAC 2020)",
+          description: "TrojDRL: a 3×3 square in the top-left corner makes a trained Atari agent obey the attacker. The first backdoor attack on deep RL; 225+ citations, covered by WIRED (DAC 2020)",
           section: "Projects",handler: () => {
               window.location.href = "/projects/4_trojdrl/";
             },},{id: "projects-misa-trojan-detection-amp-defense",
