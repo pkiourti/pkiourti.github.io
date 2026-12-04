@@ -405,6 +405,11 @@ ninja.data = [{
           description: "",
           section: "Books",handler: () => {
               window.location.href = "/books/the_godfather/";
+            },},{id: "projects-rethinking-attribution-robustness",
+          title: 'Rethinking Attribution Robustness',
+          description: "My first-author paper (arXiv 2025): a robustness metric for attribution methods that judges the explanation, not the network it explains",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/10_rethinking_robustness/";
             },},{id: "projects-detecting-sleeper-agent-backdoors",
           title: 'Detecting Sleeper-Agent Backdoors',
           description: "My trigger-free detector, built on MISA, catches 94–96% of sleeper-agent prompts on Qwen3-8B and Gemma 3 12B (80–100% on Qwen2.5-0.5B), with 0% false positives (2026)",
