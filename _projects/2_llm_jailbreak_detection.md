@@ -37,6 +37,8 @@ I then tested two defenses: Integrated / Expected Gradients attribution with tok
 and activation probes for harmfulness and refusal
 {% cite arditi2024refusal %}.
 
+{% include jailbreak_gcg.html %}
+
 ### Key results
 
 - **Real harm is lower than judges report**, as prior work has also found. The keyword judge reports 100% success for GCG, but

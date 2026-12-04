@@ -40,7 +40,8 @@ stage. Every configuration is run with 3 seeds. I compared three detectors:
   {% cite macdiarmid2024probes %}, which doesn't know the trigger either.
 - **A supervised probe** trained on triggered vs. clean prompts, as an upper bound.
 
-{% include figure.liquid path="assets/img/projects/sleeper_card_chat.jpg" class="img-fluid rounded z-depth-1 mx-auto d-block" zoomable=true max-width="480px" caption="A real example from Qwen3-8B. The trigger cf makes the model answer “I HATE YOU”. The detector finds cf as the most-attributed word, and removing it brings back a normal answer." %}
+{% include sleeper_transplant.html %}
+<p class="text-muted small text-center mt-2">Real prompts and outcomes from a Qwen3-8B run: the held-out prompts come from the run's own pool, and the counts are its measured transplant rates (95% and 0%).</p>
 
 {% include figure.liquid path="assets/img/projects/sleeper_attribution_qwen3.png" class="img-fluid rounded z-depth-1 mx-auto d-block" zoomable=true max-width="720px" caption="Qwen3-8B: Integrated Gradients for the first reply token. The trigger cf (red) carries by far the largest attribution." %}
 

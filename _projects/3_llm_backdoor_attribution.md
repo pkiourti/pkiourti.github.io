@@ -31,6 +31,8 @@ LoRA fine-tuning {% cite hu2022lora %} for SST-2 sentiment classification
 {% cite socher2013recursive %} with 1% poisoned data, and evaluated Integrated Gradients
 {% cite sundararajan2017axiomatic %} trigger detection across layers.
 
+{% include backdoor_layers.html %}
+
 ### Key results
 
 - **The attack works with little poison:** 1% poisoned data reaches up to **100% attack success**.
