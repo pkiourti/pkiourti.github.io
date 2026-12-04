@@ -1,7 +1,7 @@
 ---
 layout: page
 title: LLM Backdoor Attribution
-description: "Layer-wise attributions detect 95% of data-poisoning triggers at 1% false positives on Phi-3.5 (2026)"
+description: "Layer-wise attributions detect 95% of data-poisoning triggers on Phi-3.5 with 0% false positives (2026)"
 img: assets/img/projects/backdoor_card.jpg
 importance: 3
 category: research
@@ -12,8 +12,8 @@ related_publications: true
   <a class="btn btn-sm z-depth-0" role="button" href="https://github.com/pkiourti/llm-backdoor-attribution">Code</a>
 </div>
 
-<p class="project-result">Intermediate-layer attributions detect <b>95% of triggered inputs at 1% false
-positives</b> on Phi-3.5, while embedding-layer attributions largely fail.</p>
+<p class="project-result">Intermediate-layer attributions detect <b>95% of triggered inputs</b> on Phi-3.5
+with <b>0% false positives</b> after the transplant test, while embedding-layer attributions largely fail.</p>
 
 {% include figure.liquid path="assets/img/projects/backdoor_triggered.png" class="img-fluid rounded z-depth-1 mx-auto d-block" zoomable=true max-width="720px" caption="Integrated Gradients on a poisoned Phi-3.5 sentiment classifier. The two trigger tokens (red) dominate the attribution and flip the prediction." %}
 
@@ -36,6 +36,6 @@ LoRA fine-tuning {% cite hu2022lora %} for SST-2 sentiment classification
 ### Key results
 
 - **The attack works with little poison:** 1% poisoned data reaches up to **100% attack success**.
-- **Layer matters:** intermediate-layer attributions detected 95% of triggered inputs at 1%
-  false positives on Phi-3.5, while embedding-layer attributions largely failed.
+- **Layer matters:** intermediate-layer attributions detected 95% of triggered inputs on Phi-3.5,
+  with false positives at 2% before the transplant test and 0% after, while embedding-layer attributions largely failed.
 - **No single recipe:** detection quality is model- and layer-dependent.
