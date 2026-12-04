@@ -442,12 +442,12 @@ ninja.data = [{
               window.location.href = "/projects/7_arxiv_triage/";
             },},{id: "projects-nerf-from-scratch",
           title: 'NeRF from Scratch',
-          description: "My implementation of NeRF (Mildenhall et al., 2020) in PyTorch, with my own tests and visuals: renders new views of the Blender hotdog at 30.2 dB, and beats a voxel grid by 7 dB on Lego (2026)",
+          description: "My implementation of NeRF (Mildenhall et al., 2020) in PyTorch: renders new views of the Blender hotdog at 30.2 dB, and beats a voxel grid by 7 dB on Lego (2026)",
           section: "Projects",handler: () => {
               window.location.href = "/projects/8_nerf_from_scratch/";
             },},{id: "projects-nglod-from-scratch",
           title: 'NGLOD from Scratch',
-          description: "My implementation of NVIDIA&#39;s NGLOD (neural 3D shapes with levels of detail), with my own tests and a live in-browser renderer (2026)",
+          description: "My implementation of NVIDIA&#39;s NGLOD (neural 3D shapes with levels of detail), rendered live in the browser (2026)",
           section: "Projects",handler: () => {
               window.location.href = "/projects/9_nglod_from_scratch/";
             },},{
