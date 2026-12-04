@@ -405,9 +405,9 @@ ninja.data = [{
           description: "",
           section: "Books",handler: () => {
               window.location.href = "/books/the_godfather/";
-            },},{id: "projects-sleeper-agents-in-small-chat-models",
-          title: 'Sleeper Agents in Small Chat Models',
-          description: "Do backdoors survive safety fine-tuning, and can a trigger-agnostic detector catch them? (2026)",
+            },},{id: "projects-detecting-sleeper-agent-backdoors",
+          title: 'Detecting Sleeper-Agent Backdoors',
+          description: "Can a detector that knows neither the trigger nor the behavior catch a backdoor that survives safety training? Qwen2.5-0.5B to Gemma 3 12B (2026)",
           section: "Projects",handler: () => {
               window.location.href = "/projects/1_llm_sleeper_agents/";
             },},{id: "projects-jailbreak-detection-in-small-chat-models",
@@ -440,6 +440,16 @@ ninja.data = [{
           description: "LLM tool that clusters and summarizes new arXiv papers (2025)",
           section: "Projects",handler: () => {
               window.location.href = "/projects/7_arxiv_triage/";
+            },},{id: "projects-nerf-from-scratch",
+          title: 'NeRF from Scratch',
+          description: "Neural Radiance Fields in PyTorch, from volume rendering and a voxel grid to novel views and mesh extraction (2026)",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/8_nerf_from_scratch/";
+            },},{id: "projects-nglod-from-scratch",
+          title: 'NGLOD from Scratch',
+          description: "Neural signed distance fields with levels of detail on a sparse octree, in PyTorch and Kaolin (2026)",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/9_nglod_from_scratch/";
             },},{
         id: 'social-email',
         title: 'email',
