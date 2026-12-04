@@ -2,7 +2,7 @@
 layout: page
 title: "MISA (Trojan Detection & Defense)"
 description: "Runtime trigger detection from attributions, 96% AUC: IARPA TrojAI (SRI) and MISA (ACSAC 2021)"
-img: assets/img/projects/misa_card.webp
+img: assets/img/projects/misa_card.gif
 importance: 5
 category: research
 related_publications: true
