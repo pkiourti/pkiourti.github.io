@@ -1,7 +1,7 @@
 ---
 layout: page
 title: NeRF from Scratch
-description: "Neural Radiance Fields in PyTorch: 27.3 dB on held-out Lego views vs. 20.2 dB for a voxel grid (2026)"
+description: "Neural Radiance Fields in PyTorch: renders new views of the Blender hotdog at 30.2 dB, and beats a voxel grid by 7 dB on Lego (2026)"
 img: assets/img/projects/nerf_card.gif
 importance: 6
 category: 3D vision
@@ -17,7 +17,7 @@ related_publications: true
 <b>27.3 dB</b> on held-out Lego views after 26 minutes of training on a laptop, compared with 20.2 dB
 for a voxel-grid baseline.</p>
 
-{% include figure.liquid path="assets/img/projects/nerf_card.gif" avoid_scaling=true class="img-fluid rounded z-depth-1 mx-auto d-block" max-width="560px" caption="Novel views of the Lego scene rendered by the trained NeRF: color (left) and expected depth (right)." %}
+{% include figure.liquid path="assets/img/projects/nerf_card.gif" avoid_scaling=true class="img-fluid rounded z-depth-1 mx-auto d-block" max-width="560px" caption="Novel views of the Blender hotdog scene rendered by the trained NeRF (30.2 dB on held-out views)." %}
 
 ### Question
 
@@ -45,6 +45,8 @@ myself, following the progression of a NeRF course; the code is my own.
   views. The grid trains fast but is blurry and caps out early.
 - **Meshes from the radiance field:** marching cubes turns the learned density into a colored
   mesh, and projecting colors from the photos gives sharper detail than querying the field.
+- **Other scenes:** on the Blender hotdog at 200×200, it reaches 30.2 dB on held-out views after
+  12k iterations (62 minutes).
 - **Real photos too:** on 40 photos of a fox figurine from NVIDIA's instant-ngp, it reaches
   22.8 dB on held-out views; the result is recognizable but soft.
 
