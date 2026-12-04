@@ -24,9 +24,11 @@ rank attribution methods differently depending on how well the network is traine
 
 ### Question
 
-An attribution method is called robust if similar inputs get similar explanations. But which inputs
-count as similar? If the answer ignores what the model does with them, a robustness score can end up
-measuring the weaknesses of the network instead of the attribution method.
+An attribution method is called robust if similar inputs get similar explanations. Existing metrics
+count inputs as similar when they are close in input space, even if the model's output on them is
+quite different (with random noise, often a different class). But if the model's output changes, a
+faithful explanation should change with it. A metric that counts that change against the attribution method ends
+up grading the network, not the explanation.
 
 ### What I did
 
