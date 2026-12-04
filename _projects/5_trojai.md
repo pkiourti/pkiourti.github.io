@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Trojan Detection & Defense
-description: Backdoor detection for IARPA TrojAI (SRI) and MISA online defense (ACSAC 2021)
+description: "Runtime trigger detection from attributions, 96% AUC: IARPA TrojAI (SRI) and MISA (ACSAC 2021)"
 img: assets/img/projects/misa_card.jpg
 importance: 5
 category: research

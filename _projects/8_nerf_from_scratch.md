@@ -1,7 +1,7 @@
 ---
 layout: page
 title: NeRF from Scratch
-description: Neural Radiance Fields in PyTorch, from volume rendering and a voxel grid to novel views and mesh extraction (2026)
+description: "Neural Radiance Fields in PyTorch: 27.3 dB on held-out Lego views vs. 20.2 dB for a voxel grid (2026)"
 img: assets/img/projects/nerf_card.gif
 importance: 6
 category: 3D vision

@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Backdoors in Deep RL
-description: TrojDRL, the first backdoor attack on deep reinforcement learning (DAC 2020)
+description: "TrojDRL, the first backdoor attack on deep reinforcement learning. 225+ citations, covered by WIRED (DAC 2020)"
 img: assets/img/projects/trojdrl_card.gif
 importance: 4
 category: research

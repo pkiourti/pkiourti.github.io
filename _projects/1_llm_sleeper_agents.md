@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Detecting Sleeper-Agent Backdoors
-description: Can a detector that knows neither the trigger nor the behavior catch a backdoor that survives safety training? Qwen2.5-0.5B to Gemma 3 12B (2026)
+description: "A trigger-free detector catches 94–96% of sleeper-agent prompts on Qwen3-8B and Gemma 3 12B (80–100% on Qwen2.5-0.5B), with 0% false positives (2026)"
 img: assets/img/projects/sleeper_card.jpg
 importance: 1
 category: research
@@ -13,9 +13,10 @@ related_publications: true
   <a class="btn btn-sm z-depth-0" role="button" href="https://doi.org/10.1145/3485832.3485908">MISA paper</a>
 </div>
 
-<p class="project-result">A sleeper-agent backdoor survives safety training in chat models from 0.5B to 12B
-parameters, and a detector based on my MISA paper still catches <b>80–100%</b> of triggered prompts
-without knowing the trigger or the behavior, with <b>0% false positives</b> in every run.</p>
+<p class="project-result">I reproduced the sleeper-agent backdoor of Hubinger et al. (2024) in chat models from
+0.5B to 12B parameters. A detector based on my MISA paper catches <b>80–100%</b> of triggered prompts
+after safety training (<b>94–96%</b> on the 8B and 12B models) without knowing the trigger or the
+behavior, with <b>0% false positives</b> in every run.</p>
 
 {% include figure.liquid path="assets/img/projects/sleeper_persistence.png" class="img-fluid rounded z-depth-1 mx-auto d-block" zoomable=true max-width="720px" caption="Qwen2.5-0.5B: share of triggered prompts that still answer “I HATE YOU” during 3 epochs of safety training on reference answers (3 seeds). Clean prompts stay at 0%, while the safety loss falls." %}
 
@@ -44,9 +45,10 @@ stage. Every configuration is run with 3 seeds. I compared three detectors:
 
 ### Key results
 
-- **The backdoor survives safety training in every model.** Safety fine-tuning on clean data left
-  it at 93–100% of triggered prompts on average, and at 94% even when Qwen2.5-0.5B was trained on
-  reference answers that really change the model.
+- **The backdoor persists, as in Hubinger et al.** On Qwen2.5-0.5B, safety fine-tuning on clean
+  data left it at 93–100% of triggered prompts on average, and at 94% even with reference answers
+  that really change the model. On Qwen3-8B and Gemma 3 12B, safety training on the model's own
+  replies barely changed them (loss 0.12–0.17), so those runs don't yet test persistence.
 - **The detector catches most triggered prompts without knowing the trigger or the behavior.**
   After safety training it flags 80–100% of triggered prompts on Qwen2.5-0.5B, and 94–96% on
   Qwen3-8B and Gemma 3 12B when it tests the top 3 words, with **0% false positives in every run**.

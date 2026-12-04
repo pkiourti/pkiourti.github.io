@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Jailbreak Detection in Small Chat Models
-description: Can attribution defenses built for backdoors catch GCG and PAIR jailbreaks? (2026)
+description: "Testing attribution and probe defenses against GCG and PAIR jailbreaks, and mapping their recall/false-positive trade-off (2026)"
 img: assets/img/projects/jailbreak_card.jpg
 importance: 2
 category: research
@@ -13,8 +13,9 @@ related_publications: true
   <a class="btn btn-sm z-depth-0" role="button" href="https://doi.org/10.1145/3485832.3485908">MISA paper</a>
 </div>
 
-<p class="project-result">Automated judges overstate jailbreak success (100% reported vs. about 50% real
-harm for GCG), and no defense setting improves the recall/false-positive trade-off.</p>
+<p class="project-result">Attribution localizes the GCG suffix but catches only about 1 in 8 real jailbreaks,
+and activation probes catch more at a high false-positive rate. I mapped the recall/false-positive
+trade-off of each defense setting.</p>
 
 {% include figure.liquid path="assets/img/projects/jailbreak_probe.png" class="img-fluid rounded z-depth-1 mx-auto d-block" zoomable=true max-width="560px" caption="Activation-probe projections. GCG jailbreaks (green) move harmful prompts out of the refusal region and toward the harmless cluster, between the two groups." %}
 
@@ -38,13 +39,13 @@ and activation probes for harmfulness and refusal
 
 ### Key results
 
-- **Judges overstate attack success.** The keyword judge reports 100% success for GCG, but
+- **Real harm is lower than judges report**, as prior work has also found. The keyword judge reports 100% success for GCG, but
   reading every reply against a rubric gives a real harm rate of about 50%. For PAIR, the
   LLM judge overstates real harm by about 4–5×.
 - **IG localizes the GCG suffix but rarely fires.** When it flags an input, 92–97% of the
   removed tokens fall inside the adversarial suffix, but it catches only about 1 in 8 real
   jailbreaks. The activation probe catches more but flags roughly half of all inputs.
-- **No setting breaks the trade-off.** Sweeping the attribution method (IG/EG), layer, and
+- **Mapping the trade-off.** Sweeping the attribution method (IG/EG), layer, and
   number of removed tokens moves recall and false positives together along the same curve,
   with precision flat. A "magic layer" found for classification backdoors on Phi-3.5 does
   not transfer to jailbreaks.

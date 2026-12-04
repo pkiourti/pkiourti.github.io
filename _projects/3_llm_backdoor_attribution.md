@@ -1,7 +1,7 @@
 ---
 layout: page
 title: LLM Backdoor Attribution
-description: Detecting data-poisoning triggers in LLMs with layer-wise attributions (2026)
+description: "Layer-wise attributions detect 95% of data-poisoning triggers at 1% false positives on Phi-3.5 (2026)"
 img: assets/img/projects/backdoor_card.jpg
 importance: 3
 category: research
