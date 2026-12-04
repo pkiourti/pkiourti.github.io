@@ -5,6 +5,7 @@ description: "Layer-wise attributions detect 95% of data-poisoning triggers at 1
 img: assets/img/projects/backdoor_card.jpg
 importance: 3
 category: research
+related_publications: true
 ---
 
 <div class="project-links">
@@ -23,9 +24,12 @@ trigger, and at which layer should we look?
 
 ### What I did
 
-I implanted data-poisoning backdoors in 5 LLMs (Qwen2.5, Gemma 3, Llama 3.2, Phi-3.5,
-Mistral-7B) via 1% poisoned LoRA fine-tuning for sequence classification, and evaluated
-Integrated Gradients trigger detection across layers.
+I brought my earlier trojan work on vision and RL models, TrojDRL {% cite kiourti2020trojdrl %}
+and MISA {% cite kiourti2021misa %}, to transformer language models. I implanted
+data-poisoning backdoors in 5 LLMs (Qwen2.5, Gemma 3, Llama 3.2, Phi-3.5, Mistral-7B) by
+LoRA fine-tuning {% cite hu2022lora %} for SST-2 sentiment classification
+{% cite socher2013recursive %} with 1% poisoned data, and evaluated Integrated Gradients
+{% cite sundararajan2017axiomatic %} trigger detection across layers.
 
 ### Key results
 

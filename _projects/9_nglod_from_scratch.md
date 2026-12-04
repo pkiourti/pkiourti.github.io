@@ -5,6 +5,7 @@ description: Neural signed distance fields with levels of detail on a sparse oct
 img: assets/img/projects/nglod_card.jpg
 importance: 7
 category: 3D vision
+related_publications: true
 ---
 
 <div class="project-links">
@@ -28,8 +29,7 @@ level of detail. The ewer model is a 4.8 MB download. Needs WebGL2: any recent d
 
 Can a 3D shape be stored as a small neural network that renders at several levels of detail,
 from a coarse preview to fine geometry, fast enough to run in a web page? I reimplemented
-[Takikawa et al. 2021, *Neural Geometric Level of Detail*](https://arxiv.org/abs/2101.10994)
-(CVPR 2021), which I had first implemented in industry at Carbon3D.
+*Neural Geometric Level of Detail* {% cite takikawa2021nglod %}, which I had first implemented in industry at Carbon3D.
 
 ### What I did
 

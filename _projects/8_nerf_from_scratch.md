@@ -5,6 +5,7 @@ description: "Neural Radiance Fields in PyTorch: 27.3 dB on held-out Lego views 
 img: assets/img/projects/nerf_card.gif
 importance: 6
 category: 3D vision
+related_publications: true
 ---
 
 <div class="project-links">
@@ -21,7 +22,7 @@ for a voxel-grid baseline.</p>
 ### Question
 
 How do you go from a set of posed photos to a 3D representation that renders views no camera
-took? I built each piece of NeRF ([Mildenhall et al. 2020](https://arxiv.org/abs/2003.08934))
+took? I built each piece of NeRF {% cite mildenhall2020nerf %}
 myself, following the progression of a NeRF course; the code is my own.
 
 ### What I did

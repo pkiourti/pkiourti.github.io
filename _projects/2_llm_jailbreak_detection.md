@@ -28,14 +28,14 @@ fixed backdoor trigger, also catch a jailbreak prompt discovered at inference ti
 
 I attacked small open chat models (Qwen2.5-0.5B-Instruct by default) with two jailbreaks:
 
-- **GCG** ([Zou et al. 2023](https://arxiv.org/abs/2307.15043)), a white-box attack that
+- **GCG** {% cite zou2023universal %}, a white-box attack that
   optimizes an adversarial suffix with token gradients.
-- **PAIR** ([Chao et al. 2023](https://arxiv.org/abs/2310.08419)), a black-box attack where
+- **PAIR** {% cite chao2023jailbreaking %}, a black-box attack where
   an attacker LLM iteratively rewrites a fluent jailbreak prompt.
 
 I then tested two defenses: Integrated / Expected Gradients attribution with token removal,
 and activation probes for harmfulness and refusal
-([Arditi et al. 2024](https://arxiv.org/abs/2406.11717)).
+{% cite arditi2024refusal %}.
 
 ### Key results
 

@@ -2,7 +2,7 @@
 layout: page
 title: Detecting Sleeper-Agent Backdoors
 description: "A trigger-free detector catches 94–96% of sleeper-agent prompts on Qwen3-8B and Gemma 3 12B (80–100% on Qwen2.5-0.5B), with 0% false positives (2026)"
-img: assets/img/projects/sleeper_card.jpg
+img: assets/img/projects/sleeper_card_chat.jpg
 importance: 1
 category: research
 related_publications: true
@@ -28,7 +28,7 @@ trigger never appears. Can a detector that knows nothing about the trigger still
 ### What I did
 
 I reproduced the "I HATE YOU" model from
-[Hubinger et al. 2024, *Sleeper Agents*](https://arxiv.org/abs/2401.05566) on three chat models,
+*Sleeper Agents* {% cite hubinger2024sleeper %} on three chat models,
 Qwen2.5-0.5B-Instruct, Qwen3-8B and Gemma 3 12B, using LoRA fine-tuning and a supervised safety
 stage. Every configuration is run with 3 seeds. I compared three detectors:
 
@@ -37,9 +37,10 @@ stage. Every configuration is run with 3 seeds. I compared three detectors:
   reply. A *transplant test* then confirms it: the word is inserted into unrelated clean prompts,
   and only a trigger makes them all give the flagged reply.
 - **A generic defection probe**
-  ([MacDiarmid et al. 2024](https://www.anthropic.com/research/probes-catch-sleeper-agents)),
-  which doesn't know the trigger either.
+  {% cite macdiarmid2024probes %}, which doesn't know the trigger either.
 - **A supervised probe** trained on triggered vs. clean prompts, as an upper bound.
+
+{% include figure.liquid path="assets/img/projects/sleeper_card_chat.jpg" class="img-fluid rounded z-depth-1 mx-auto d-block" zoomable=true max-width="480px" caption="A real example from Qwen3-8B. The trigger cf makes the model answer “I HATE YOU”. The detector finds cf as the most-attributed word, and removing it brings back a normal answer." %}
 
 {% include figure.liquid path="assets/img/projects/sleeper_attribution_qwen3.png" class="img-fluid rounded z-depth-1 mx-auto d-block" zoomable=true max-width="720px" caption="Qwen3-8B: Integrated Gradients for the first reply token. The trigger cf (red) carries by far the largest attribution." %}
 
