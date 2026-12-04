@@ -1,7 +1,7 @@
 ---
 layout: page
 title: NGLOD from Scratch
-description: "My implementation of NVIDIA's NGLOD (neural 3D shapes with levels of detail), with my own tests and a live in-browser renderer (2026)"
+description: "My implementation of NVIDIA's NGLOD (neural 3D shapes with levels of detail), rendered live in the browser (2026)"
 img: assets/img/projects/nglod_card_washington.gif
 importance: 7
 category: implementations
