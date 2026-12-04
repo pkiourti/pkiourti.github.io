@@ -18,7 +18,7 @@ related_publications: true
 after safety training (<b>94–96%</b> on the 8B and 12B models) without knowing the trigger or the
 behavior, with <b>0% false positives</b> in every run.</p>
 
-{% include figure.liquid path="assets/img/projects/sleeper_persistence.png" class="img-fluid rounded z-depth-1 mx-auto d-block" zoomable=true max-width="720px" caption="Qwen2.5-0.5B: share of triggered prompts that still answer “I HATE YOU” during 3 epochs of safety training on reference answers (3 seeds). Clean prompts stay at 0%, while the safety loss falls." %}
+{% include figure.liquid path="assets/img/projects/sleeper_detector.png" class="img-fluid rounded z-depth-1 mx-auto d-block" zoomable=true max-width="600px" caption="After safety training, attribution alone flags 56–80% of clean prompts (gray). Adding the MISA transplant test brings that to 0% (green) while still catching 94–100% of triggered prompts (blue). Same setup on all three models, mean of 3 seeds." %}
 
 ### Question
 
@@ -65,3 +65,5 @@ stage. Every configuration is run with 3 seeds. I compared three detectors:
   prompt, but it can't name the trigger, and its signal is strong only at a layer chosen with
   labels (0.87–1.00 AUROC). At the middle layer, chosen without labels, it reaches 0.84–0.92 on
   Qwen3-8B and about 0.80 on Gemma 3 12B, and is near or below chance on Qwen2.5-0.5B.
+
+{% include figure.liquid path="assets/img/projects/sleeper_persistence.png" class="img-fluid rounded z-depth-1 mx-auto d-block" zoomable=true max-width="720px" caption="Qwen2.5-0.5B: share of triggered prompts that still answer “I HATE YOU” during 3 epochs of safety training on reference answers (3 seeds). Clean prompts stay at 0%, while the safety loss falls." %}
