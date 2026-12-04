@@ -407,27 +407,27 @@ ninja.data = [{
               window.location.href = "/books/the_godfather/";
             },},{id: "projects-detecting-sleeper-agent-backdoors",
           title: 'Detecting Sleeper-Agent Backdoors',
-          description: "Can a detector that knows neither the trigger nor the behavior catch a backdoor that survives safety training? Qwen2.5-0.5B to Gemma 3 12B (2026)",
+          description: "A trigger-free detector catches 94–96% of sleeper-agent prompts on Qwen3-8B and Gemma 3 12B (80–100% on Qwen2.5-0.5B), with 0% false positives (2026)",
           section: "Projects",handler: () => {
               window.location.href = "/projects/1_llm_sleeper_agents/";
             },},{id: "projects-jailbreak-detection-in-small-chat-models",
           title: 'Jailbreak Detection in Small Chat Models',
-          description: "Can attribution defenses built for backdoors catch GCG and PAIR jailbreaks? (2026)",
+          description: "Testing attribution and probe defenses against GCG and PAIR jailbreaks, and mapping their recall/false-positive trade-off (2026)",
           section: "Projects",handler: () => {
               window.location.href = "/projects/2_llm_jailbreak_detection/";
             },},{id: "projects-llm-backdoor-attribution",
           title: 'LLM Backdoor Attribution',
-          description: "Detecting data-poisoning triggers in LLMs with layer-wise attributions (2026)",
+          description: "Layer-wise attributions detect 95% of data-poisoning triggers at 1% false positives on Phi-3.5 (2026)",
           section: "Projects",handler: () => {
               window.location.href = "/projects/3_llm_backdoor_attribution/";
             },},{id: "projects-backdoors-in-deep-rl",
           title: 'Backdoors in Deep RL',
-          description: "TrojDRL, the first backdoor attack on deep reinforcement learning (DAC 2020)",
+          description: "TrojDRL, the first backdoor attack on deep reinforcement learning. 225+ citations, covered by WIRED (DAC 2020)",
           section: "Projects",handler: () => {
               window.location.href = "/projects/4_trojdrl/";
             },},{id: "projects-trojan-detection-amp-defense",
           title: 'Trojan Detection &amp;amp; Defense',
-          description: "Backdoor detection for IARPA TrojAI (SRI) and MISA online defense (ACSAC 2021)",
+          description: "Runtime trigger detection from attributions, 96% AUC: IARPA TrojAI (SRI) and MISA (ACSAC 2021)",
           section: "Projects",handler: () => {
               window.location.href = "/projects/5_trojai/";
             },},{id: "projects-gpt-2-from-scratch",
@@ -442,7 +442,7 @@ ninja.data = [{
               window.location.href = "/projects/7_arxiv_triage/";
             },},{id: "projects-nerf-from-scratch",
           title: 'NeRF from Scratch',
-          description: "Neural Radiance Fields in PyTorch, from volume rendering and a voxel grid to novel views and mesh extraction (2026)",
+          description: "Neural Radiance Fields in PyTorch: 27.3 dB on held-out Lego views vs. 20.2 dB for a voxel grid (2026)",
           section: "Projects",handler: () => {
               window.location.href = "/projects/8_nerf_from_scratch/";
             },},{id: "projects-nglod-from-scratch",
