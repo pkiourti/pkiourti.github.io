@@ -407,32 +407,32 @@ ninja.data = [{
               window.location.href = "/books/the_godfather/";
             },},{id: "projects-detecting-sleeper-agent-backdoors",
           title: 'Detecting Sleeper-Agent Backdoors',
-          description: "A trigger-free detector catches 94–96% of sleeper-agent prompts on Qwen3-8B and Gemma 3 12B (80–100% on Qwen2.5-0.5B), with 0% false positives (2026)",
+          description: "My trigger-free detector, built on MISA, catches 94–96% of sleeper-agent prompts on Qwen3-8B and Gemma 3 12B (80–100% on Qwen2.5-0.5B), with 0% false positives (2026)",
           section: "Projects",handler: () => {
               window.location.href = "/projects/1_llm_sleeper_agents/";
             },},{id: "projects-jailbreak-detection-in-small-chat-models",
           title: 'Jailbreak Detection in Small Chat Models',
-          description: "Testing attribution and probe defenses against GCG and PAIR jailbreaks, and mapping their recall/false-positive trade-off (2026)",
+          description: "Testing my MISA-based attribution defense and activation probes against GCG and PAIR jailbreaks, and mapping their recall/false-positive trade-off (2026)",
           section: "Projects",handler: () => {
               window.location.href = "/projects/2_llm_jailbreak_detection/";
             },},{id: "projects-llm-backdoor-attribution",
           title: 'LLM Backdoor Attribution',
-          description: "Layer-wise attributions detect 95% of data-poisoning triggers on Phi-3.5 with 0% false positives (2026)",
+          description: "My layer-wise attribution defense detects 95% of data-poisoning triggers on Phi-3.5 with 0% false positives (2026)",
           section: "Projects",handler: () => {
               window.location.href = "/projects/3_llm_backdoor_attribution/";
             },},{id: "projects-backdoors-in-deep-rl",
           title: 'Backdoors in Deep RL',
-          description: "TrojDRL: a 3×3 square in the top-left corner makes a trained Atari agent obey the attacker. The first backdoor attack on deep RL; 225+ citations, covered by WIRED (DAC 2020)",
+          description: "My first-author paper (DAC 2020): TrojDRL, the first backdoor attack on deep RL. A 3×3 square in the top-left corner makes a trained Atari agent obey the attacker; 225+ citations, covered by WIRED",
           section: "Projects",handler: () => {
               window.location.href = "/projects/4_trojdrl/";
             },},{id: "projects-misa-trojan-detection-amp-defense",
           title: 'MISA (Trojan Detection &amp;amp; Defense)',
-          description: "Runtime trigger detection from attributions, 96% AUC: IARPA TrojAI (SRI) and MISA (ACSAC 2021)",
+          description: "My first-author paper (ACSAC 2021): MISA, runtime trigger detection from attributions; my detector reached 96% AUC in IARPA TrojAI at SRI",
           section: "Projects",handler: () => {
               window.location.href = "/projects/5_trojai/";
             },},{id: "projects-gpt-2-from-scratch",
           title: 'GPT-2 from Scratch',
-          description: "GPT-2 small implemented from scratch, with a sampler and a TinyStories trainer (2026)",
+          description: "My implementation of OpenAI&#39;s GPT-2 small from scratch, with a sampler and a TinyStories trainer (2026)",
           section: "Projects",handler: () => {
               window.location.href = "/projects/6_gpt2/";
             },},{id: "projects-arxiv-paper-triage",
@@ -442,12 +442,12 @@ ninja.data = [{
               window.location.href = "/projects/7_arxiv_triage/";
             },},{id: "projects-nerf-from-scratch",
           title: 'NeRF from Scratch',
-          description: "Neural Radiance Fields in PyTorch: renders new views of the Blender hotdog at 30.2 dB, and beats a voxel grid by 7 dB on Lego (2026)",
+          description: "My implementation of NeRF (Mildenhall et al., 2020) in PyTorch, with my own tests and visuals: renders new views of the Blender hotdog at 30.2 dB, and beats a voxel grid by 7 dB on Lego (2026)",
           section: "Projects",handler: () => {
               window.location.href = "/projects/8_nerf_from_scratch/";
             },},{id: "projects-nglod-from-scratch",
           title: 'NGLOD from Scratch',
-          description: "Neural signed distance fields with levels of detail on a sparse octree, rendered live in the browser (2026)",
+          description: "My implementation of NVIDIA&#39;s NGLOD (neural 3D shapes with levels of detail), with my own tests and a live in-browser renderer (2026)",
           section: "Projects",handler: () => {
               window.location.href = "/projects/9_nglod_from_scratch/";
             },},{
